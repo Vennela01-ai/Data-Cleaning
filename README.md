@@ -11,10 +11,11 @@ Converted the SaleDate column into the standard Date format.
 Created a new column SaleDateConverted when direct update was not supported.
 
 ALTER TABLE NashvilleHousing
-Add SaleDateConverted Date;
+Add PropertySplitAddress Nvarchar(255);
 
 Update NashvilleHousing
-SET SaleDateConverted = CONVERT(Date,SaleDate);
+SET PropertySplitAddress = SUBSTRING(PropertyAddress, 1, CHARINDEX(',', PropertyAddress) -1 );
+
 
 2. Populated Missing Property Addresses
 
